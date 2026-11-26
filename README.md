@@ -1,5 +1,8 @@
 # Credit Intelligence RAG Assistant
 
+![Credit Intelligence RAG Assistant project banner](assets/project-banner.png)
+
+
 A retrieval-augmented conversational AI application for credit-related questions. The implementation combines LangChain and LangGraph orchestration with vector retrieval, a Neo4j knowledge graph workflow, and MongoDB-backed conversation history.
 
 > **Portfolio note:** This repository contains the application code and selected documentation assets. Original source documents, database dumps, environment files, and exploratory notebooks were intentionally excluded. Configure your own services and provide data you are authorized to use.
