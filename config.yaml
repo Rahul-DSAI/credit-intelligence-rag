@@ -1,0 +1,48 @@
+pdfs_path: 'data/raw'
+
+# LLMs and prompts
+prompt_yaml : 'app/llm/prompts.yaml'
+
+# KG Cypher 
+cypher_query : 'app/models/knowledge_graph/credit_kg.cypher'
+
+# Caching for Langchain
+caching:
+    langchain_cache_db : '.langchain.db'
+
+# Feature engineering
+rag:
+    block_size: 3 # Block size per chunk
+    window_size: 4 # Window size for Sentence Window Retrival
+    topK: 2
+    maxSimilarity: 1.4
+    embedding_model: 'text-embedding-3-large'
+    persist_dir: 'data/processed/chroma_db'
+
+# Hypothetical Questions
+hyde:
+    instruction_llm: 'gpt-3.5-turbo-instruct'
+    batch_size: 20
+    max_tokens : 1024
+    temperature : 0.1
+
+
+# Main model for THE Credit Assistant
+credit_genius:
+    temperature: 0.1
+    llm: 'gpt-4-turbo'
+    
+# Intent Classifier
+router:
+    temperature: 0.0
+    llm: 'gpt-3.5-turbo-0125'
+
+# Chat History to Stand alone question for RAG
+contexualizer:
+    temperature: 0.0
+    llm: 'gpt-3.5-turbo-0125'
+
+# Knowledge graph query
+kg: 
+    temperature: 0.0
+    llm: 'gpt-4-turbo'

@@ -1,0 +1,22 @@
+version: '3'
+services:
+  app:
+    container_name: "${DOCKER_CONTAINER_NAME}"
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: "${DOCKER_IMAGE_NAME}"
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    volumes:
+      - .:/app
+    network_mode: "host"
+    environment:
+      - APP_PORT=${APP_PORT}
+    env_file: 
+      - .env
+    deploy:
+      resources:
+        limits:
+          cpus: "4" # Using 4 Cores Maximum
+          memory: 8g # Using 8GB Memory
